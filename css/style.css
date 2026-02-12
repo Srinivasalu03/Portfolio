@@ -1,0 +1,639 @@
+/* * --- COLOR & FONT VARIABLES ---
+ * Want to change the colors of your site? 
+ * Just change these values here!
+ */
+:root {
+    --background-color: #f0f2f5;
+    /* Greyish background */
+    --text-color: #1c1e21;
+    /* Darker text for readability */
+    --primary-color: #007bff;
+    /* Main brand color (blue) */
+    --primary-hover-color: #6b0d74;
+    /* Darker blue for hover */
+    --card-background: #ffffff;
+    /* White for cards/sections */
+    --shadow-color: rgba(0, 0, 0, 0.08);
+    --border-color: #dee2e6;
+    --hero-text-color: #ffffff;
+    --hero-overlay-color: rgba(0, 0, 0, 0.5);
+    /* Dark overlay for text contrast */
+
+    --font-primary: 'Inter', sans-serif;
+    --font-display: 'Playfair Display', serif;
+}
+
+/* --- DARK MODE VARIABLES --- */
+body.dark-mode {
+    --background-color: #18191a;
+    --text-color: #e4e6eb;
+    --card-background: #242526;
+    --shadow-color: rgba(0, 0, 0, 0.25);
+    --border-color: #3a3b3c;
+    --hero-text-color: #ffffff;
+    --hero-overlay-color: rgba(0, 0, 0, 0.6);
+}
+
+
+/* --- BASIC SETUP & RESETS --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* --- REUSABLE COMPONENTS --- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+section {
+    padding: 6rem 0;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--text-color);
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover {
+    background-color: var(--primary-hover-color);
+    transform: translateY(-3px);
+}
+
+/* --- HEADER & NAVIGATION --- */
+.header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 1rem 0;
+    transition: box-shadow 0.3s ease;
+}
+
+body.dark-mode .header {
+    background-color: rgba(24, 25, 26, 0.8);
+}
+
+.header.scrolled {
+    box-shadow: 0 2px 10px var(--shadow-color);
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    position: relative;
+    padding: 0.2rem 0;
+    transition: color 0.3s ease;
+}
+
+.nav-link.active {
+    color: var(--primary-color);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* Dark Mode Toggle Switch */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.theme-switch {
+    display: inline-block;
+    height: 24px;
+    position: relative;
+    width: 50px;
+}
+
+.theme-switch input {
+    display: none;
+}
+
+.slider {
+    background-color: #ccc;
+    bottom: 0;
+    cursor: pointer;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: .4s;
+}
+
+.slider:before {
+    background-color: #fff;
+    bottom: 3px;
+    content: "";
+    height: 18px;
+    left: 4px;
+    position: absolute;
+    transition: .4s;
+    width: 18px;
+}
+
+input:checked+.slider {
+    background-color: var(--primary-color);
+}
+
+input:checked+.slider:before {
+    transform: translateX(26px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+
+/* Mobile Nav */
+.nav-toggle {
+    display: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    padding-top: 10rem;
+    /* Extra padding to offset fixed header */
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    color: var(--hero-text-color);
+    /* Add your background image here */
+    background: url('https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--hero-overlay-color);
+    z-index: 1;
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+
+.hero h1 {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+/* Style for the Typed.js cursor */
+.typed-cursor {
+    font-size: 4rem;
+    color: var(--hero-text-color);
+}
+
+.hero p {
+    font-size: 1.25rem;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    color: var(--hero-text-color);
+    opacity: 0.9;
+}
+
+/* --- ABOUT SECTION --- */
+#about {
+    scroll-margin-top: 5rem;
+    /* Offset for nav highlighting */
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+}
+
+.about-image {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 10px 30px var(--shadow-color);
+}
+
+.about-text p {
+    margin-bottom: 1rem;
+}
+
+/* --- PROJECTS SECTION --- */
+#projects {
+    background-color: var(--card-background);
+    scroll-margin-top: 5rem;
+    /* Offset for nav highlighting */
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px var(--shadow-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px var(--shadow-color);
+}
+
+.project-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.project-info {
+    padding: 1.5rem;
+}
+
+.project-info h3 {
+    margin-bottom: 0.5rem;
+}
+
+.project-info p {
+    margin-bottom: 1.5rem;
+    color: #6c757d;
+}
+
+body.dark-mode .project-info p {
+    color: #adb5bd;
+}
+
+.project-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.project-links .btn {
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+}
+
+.project-links .btn-secondary {
+    background: none;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.project-links .btn-secondary:hover {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+
+/* --- SKILLS SECTION --- */
+#skills {
+    scroll-margin-top: 5rem;
+    /* Offset for nav highlighting */
+}
+
+.skills-grid {
+    display: grid;
+    /* This creates a responsive grid of small cards */
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1.5rem;
+    /* */
+    max-width: 900px;
+    /* Keeps the cards centered and tidy */
+    margin: 0 auto;
+}
+
+.skill-card {
+    background-color: var(--card-background);
+    /* */
+    padding: 1.5rem 1rem;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 500;
+    /* */
+    box-shadow: 0 4px 10px var(--shadow-color);
+    /* */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    /* */
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    /* */
+    box-shadow: 0 6px 15px var(--shadow-color);
+    /* */
+    background-color: var(--primary-hover-color);
+    /* */
+    color: #fff;
+    /* */
+}
+
+/* This makes the hover effect apply to the icon color too! */
+.skill-card:hover .skill-icon {
+    color: #fff;
+}
+
+.skill-icon {
+    font-size: 2.5rem;
+    /* Icon size */
+    color: var(--primary-color);
+    /* Icon color */
+    margin-bottom: 0.75rem;
+    transition: color 0.3s ease;
+}
+
+.skill-card p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+
+/* --- LEARNING SECTION --- */
+#learning {
+    background-color: var(--card-background);
+    /* Creates alternating bg pattern */
+    scroll-margin-top: 5rem;
+    /* Offset for nav highlighting */
+}
+
+.learning-grid {
+    display: grid;
+    /* This will create 1-3 columns based on screen size */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 900px;
+    /* Keeps the cards from getting too wide on large screens */
+    margin: 0 auto;
+}
+
+.learning-card {
+    background-color: var(--card-background);
+    /* */
+    border: 1px solid var(--border-color);
+    /* */
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 5px 15px var(--shadow-color);
+    /* */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* */
+}
+
+.learning-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px var(--shadow-color);
+    /* */
+}
+
+.learning-icon {
+    font-size: 3rem;
+    /* Big icon */
+    color: var(--primary-color);
+    /* Use your main brand color */
+    margin-bottom: 1rem;
+}
+
+.learning-card h3 {
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.learning-card p {
+    font-size: 0.95rem;
+    color: #6c757d;
+    /* */
+}
+
+/* Ensure paragraph text is readable in dark mode */
+body.dark-mode .learning-card p {
+    color: #adb5bd;
+    /* */
+}
+
+
+/* --- CONTACT SECTION --- */
+#contact {
+    text-align: center;
+    scroll-margin-top: 5rem;
+    /* Offset for nav highlighting */
+}
+
+#contact .container {
+    max-width: 600px;
+}
+
+.contact-text {
+    margin-bottom: 2rem;
+}
+
+/* --- FOOTER --- */
+.footer {
+    background-color: var(--text-color);
+    color: var(--background-color);
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.social-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.social-links a {
+    color: var(--background-color);
+    text-decoration: none;
+    font-size: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+}
+
+/* --- BACK TO TOP BUTTON --- */
+.back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background-color: var(--primary-color);
+    color: #fff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    text-decoration: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(100%);
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+    z-index: 50;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background-color: var(--primary-hover-color);
+}
+
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+
+    section {
+        padding: 4rem 0;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background-color: var(--card-background);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        transition: right 0.4s ease-in-out;
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-toggle {
+        display: block;
+        z-index: 101;
+        /* Above the mobile menu */
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .typed-cursor {
+        font-size: 2.8rem;
+    }
+
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+    }
+}
+
+/* --- ANIMATIONS --- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
